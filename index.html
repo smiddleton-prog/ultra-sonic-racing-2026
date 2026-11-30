@@ -5,25 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Ultra Sonic Racing 2026</title>
   <style>
-    :html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f;font-family:Arial,sans-serif;color:white} *{box-sizing:border-box}
-    #game{position:fixed;inset:0} canvas{display:block}
-    #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 5px #000}
-    #topbar{position:absolute;top:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;text-align:center}
-    .box{background:linear-gradient(135deg,rgba(5,10,22,.94),rgba(20,35,55,.88));border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 16px;min-width:110px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-    .label{font-size:10px;letter-spacing:2px;color:#96b7d5}.value{font-size:21px;font-weight:900;font-style:italic}
-    #speedometer{position:absolute;right:28px;bottom:25px;text-align:right}.speed{font-size:54px;font-weight:900;font-style:italic}.unit{font-size:12px;color:#88aeca}
-    #position{position:absolute;left:28px;bottom:25px;font-size:42px;font-weight:900}.small{font-size:13px;color:#9ab4ca}
-    #controls{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:11px;color:#bdd2e4;text-align:center}
-    #panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(8,20,38,.35),rgba(2,6,12,.88));pointer-events:auto}
-    #card{text-align:center;min-width:min(560px,90vw)}
-    h1{font-size:clamp(38px,8vw,78px);line-height:.85;margin:0 0 18px;font-style:italic;text-transform:uppercase;letter-spacing:-4px}.accent{color:#30e0ff}
-    .tag{letter-spacing:8px;font-size:12px;color:#aabbd0;margin-bottom:35px}
-    button{border:0;padding:16px 38px;border-radius:3px;background:#20d9ff;color:#04101b;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 0 30px rgba(32,217,255,.35);text-transform:uppercase;transform:skew(-8deg)}
-    #panel.hidden{display:none}
-    #countdown{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:120px;font-weight:900;font-style:italic;text-shadow:0 8px 25px #000}
-    #touch{display:none;position:absolute;inset:auto 0 20px 0;pointer-events:none}.touchside{position:absolute;bottom:0;pointer-events:auto}.left{left:18px}.right{right:18px}
-    .pad{width:72px;height:72px;border:2px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(10,25,40,.55);display:inline-flex;align-items:center;justify-content:center;margin:5px;font-size:24px;color:white;touch-action:none}
-    @media(max-width:700px){#topbar{top:10px}.box{padding:6px 8px;min-width:76px}.value{font-size:15px}.label{font-size:8px}#controls{display:none}#touch{display:block}.speed{font-size:38px}#speedometer{right:16px}#position{left:16px;font-size:30px}}
+    :root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f;color:#fff}#game{position:fixed;inset:0}canvas{display:block}#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 5px #000}#topbar{position:absolute;top:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;text-align:center}.box{min-width:110px;padding:8px 16px;background:linear-gradient(135deg,rgba(5,10,22,.94),rgba(20,35,55,.88));border:1px solid rgba(255,255,255,.18);border-radius:8px}.label{font-size:10px;letter-spacing:2px;color:#96b7d5}.value{font-size:21px;font-weight:900;font-style:italic}#speedometer{position:absolute;right:28px;bottom:25px;text-align:right}.speed{font-size:54px;font-weight:900;font-style:italic}.unit{font-size:12px;color:#88aeca}#position{position:absolute;left:28px;bottom:25px;font-size:42px;font-weight:900}.small{font-size:13px;color:#9ab4ca}#controls{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:11px;color:#bdd2e4;text-align:center}#panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(8,20,38,.35),rgba(2,6,12,.88));pointer-events:auto}#card{text-align:center;min-width:min(560px,90vw)}h1{font-size:clamp(38px,8vw,78px);line-height:.9;margin:0 0 18px;font-style:italic;text-transform:uppercase;letter-spacing:-4px}.accent{color:#30e0ff}.tag{letter-spacing:6px;font-size:12px;color:#aabbd0;margin:20px 0 32px}button{border:0;padding:16px 38px;border-radius:3px;background:#20d9ff;color:#04101b;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 0 30px rgba(32,217,255,.35);text-transform:uppercase;transform:skew(-8deg)}button:disabled{opacity:.6;cursor:default}#panel.hidden{display:none}#countdown{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:clamp(72px,16vw,120px);font-weight:900;font-style:italic;text-shadow:0 8px 25px #000;color:#fff}#touch{display:none;position:absolute;inset:auto 0 20px 0;pointer-events:none}.touchside{position:absolute;bottom:0;pointer-events:auto}.left{left:18px}.right{right:18px}.pad{width:72px;height:72px;border:2px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(10,25,40,.55);display:inline-flex;align-items:center;justify-content:center;margin:5px;font-size:24px;color:#fff;touch-action:none;user-select:none}@media(max-width:700px){#topbar{top:10px}.box{padding:6px 8px;min-width:76px}.value{font-size:15px}.label{font-size:8px}#controls{display:none}#touch{display:block}.speed{font-size:38px}#speedometer{right:16px}#position{left:16px;font-size:30px}}
   </style>
 </head>
 <body>
@@ -31,61 +13,224 @@
   <div id="hud">
     <div id="topbar">
       <div class="box"><div class="label">POSITION</div><div class="value" id="posBox">1 / 8</div></div>
-      <div class="box"><div class="label">LAP</div><div class="value" id="lapBox">1 / 3</div></div>
+      <div class="box"><div class="label">DISTANCE</div><div class="value" id="distanceBox">0 / 500 m</div></div>
       <div class="box"><div class="label">TIME</div><div class="value" id="timeBox">00:00.000</div></div>
     </div>
     <div id="position"><span id="posBig">1</span><span class="small"> ST</span></div>
     <div id="speedometer"><div class="speed"><span id="speed">0</span></div><div class="unit">KM/H</div></div>
     <div id="controls">W / ↑ ACCELERATE &nbsp;&nbsp; S / ↓ BRAKE &nbsp;&nbsp; A D / ← → STEER &nbsp;&nbsp; R RESET</div>
-    <div id="countdown"></div>
+    <div id="countdown" aria-live="assertive"></div>
     <div id="touch">
-      <div class="touchside left"><div class="pad" data-key="ArrowLeft">◀</div><div class="pad" data-key="ArrowRight">▶</div></div>
-      <div class="touchside right"><div class="pad" data-key="ArrowUp">▲</div><div class="pad" data-key="ArrowDown">▼</div></div>
+      <div class="touchside left"><div class="pad" data-key="arrowleft">◀</div><div class="pad" data-key="arrowright">▶</div></div>
+      <div class="touchside right"><div class="pad" data-key="arrowup">▲</div><div class="pad" data-key="arrowdown">▼</div></div>
     </div>
-    <div id="panel">
-      <div id="card"><h1>Ultra Sonic<br><span class="accent">Racing 2026</span></h1><div class="tag">NIGHT CIRCUIT</div><button id="start">Start Race</button></div>
-    </div>
+    <div id="panel"><div id="card"><h1>Ultra Sonic<br><span class="accent">Racing 2026</span></h1><div class="tag">500 METRE NIGHT SPRINT</div><button id="start">Start Race</button></div></div>
   </div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-const host=document.getElementById('game');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x07111f);scene.fog=new THREE.Fog(0x07111f,35,190);
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0x9edcff,0x102015,1.8));const sun=new THREE.DirectionalLight(0xffffff,2.5);sun.position.set(-30,60,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
+const RACE_DISTANCE = 500;
+const host = document.getElementById('game');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x07111f);
+scene.fog = new THREE.Fog(0x07111f, 35, 190);
+const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.1, 500);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0x9edcff, 0x102015, 1.8));
+const sun = new THREE.DirectionalLight(0xffffff, 2.5);
+sun.position.set(-30, 60, 20);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+scene.add(sun);
 
-const points=[new THREE.Vector3(0,0,-70),new THREE.Vector3(38,0,-65),new THREE.Vector3(68,0,-38),new THREE.Vector3(72,0,8),new THREE.Vector3(55,0,48),new THREE.Vector3(20,0,72),new THREE.Vector3(-20,0,68),new THREE.Vector3(-55,0,50),new THREE.Vector3(-68,0,12),new THREE.Vector3(-62,0,-38),new THREE.Vector3(-30,0,-65)];
-const curve=new THREE.CatmullRomCurve3(points,true,'catmullrom',.25);
-
-function stripGeometry(width,z,segments=320){const pos=[],uv=[],idx=[];for(let i=0;i<=segments;i++){const t=i/segments,p=curve.getPointAt(t),tan=curve.getTangentAt(t).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x);for(const s of [-1,1]){const v=p.clone().addScaledVector(side,s*width/2);pos.push(v.x,z,v.z);uv.push(i/segments,s<0?0:1)}}for(let i=0;i<segments;i++){const a=i*2,b=a+1,c=a+2,d=a+3;idx.push(a,c,b,b,c,d)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g}
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(260,220),new THREE.MeshStandardMaterial({color:0x153b24,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.04;ground.receiveShadow=true;scene.add(ground);
-const road=new THREE.Mesh(stripGeometry(15,.01),new THREE.MeshStandardMaterial({color:0x24272a,roughness:.75}));road.receiveShadow=true;scene.add(road);
-for(const off of [-7.1,7.1]){const m=new THREE.Mesh(stripGeometry(.32,.025,320),new THREE.MeshStandardMaterial({color:0xe9ecf1,roughness:.6}));m.position.x=0;m.geometry.attributes.position.needsUpdate=true;scene.add(m)}
-for(const s of [-1,1])for(let i=0;i<320;i+=8){const t=i/320,p=curve.getPointAt(t),tan=curve.getTangentAt(t).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x),q=p.clone().addScaledVector(side,s*8.3);const c=new THREE.Mesh(new THREE.BoxGeometry(2.2,.12,2),new THREE.MeshStandardMaterial({color:i%16<8?0xf23838:0xf2f2f2}));c.position.set(q.x,.06,q.z);c.rotation.y=Math.atan2(tan.x,tan.z);scene.add(c)}
-for(const s of [-1,1])for(let i=0;i<320;i+=12){const t=i/320,p=curve.getPointAt(t),tan=curve.getTangentAt(t).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x),q=p.clone().addScaledVector(side,s*10.3);const b=new THREE.Mesh(new THREE.BoxGeometry(.25,1,.9),new THREE.MeshStandardMaterial({color:0x6d7a86,metalness:.5,roughness:.5}));b.position.set(q.x,.5,q.z);b.rotation.y=Math.atan2(tan.x,tan.z);scene.add(b)}
-const gantry=new THREE.Group();for(const x of [-7.5,7.5]){const p=new THREE.Mesh(new THREE.BoxGeometry(.35,5,.35),new THREE.MeshStandardMaterial({color:0x1a2633}));p.position.set(x,2.5,0);gantry.add(p)}const beam=new THREE.Mesh(new THREE.BoxGeometry(15.5,.8,.5),new THREE.MeshStandardMaterial({color:0x20d9ff,emissive:0x075b70}));beam.position.y=5;gantry.add(beam);gantry.position.copy(curve.getPointAt(.02));scene.add(gantry);
-
-function makeCar(color,accent){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(1.8,.35,3.8),new THREE.MeshStandardMaterial({color,metalness:.45,roughness:.28}));body.position.y=.58;body.castShadow=true;g.add(body);const nose=new THREE.Mesh(new THREE.BoxGeometry(.9,.25,1.8),new THREE.MeshStandardMaterial({color,metalness:.45}));nose.position.set(0,.55,2.15);g.add(nose);const pod=new THREE.Mesh(new THREE.SphereGeometry(.75,16,8),new THREE.MeshStandardMaterial({color:0x111827,metalness:.7}));pod.scale.set(1,.65,1);pod.position.set(0,.95,-.35);g.add(pod);const wing=new THREE.Mesh(new THREE.BoxGeometry(2.2,.12,.55),new THREE.MeshStandardMaterial({color:accent,metalness:.5}));wing.position.set(0,.65,-1.9);g.add(wing);for(const x of [-1.15,1.15])for(const z of [-1.25,1.25]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.32,16),new THREE.MeshStandardMaterial({color:0x090909,roughness:.8}));wheel.rotation.z=Math.PI/2;wheel.position.set(x,.42,z);g.add(wheel)}return g}
-
-const player=makeCar(0x00b7df,0x6deaff);scene.add(player);const ais=[];const aiColors=[0xff2e52,0xffd400,0xffffff,0xff7b19,0x7357ff,0x19b873,0xe32d78];for(let i=0;i<7;i++){const car=makeCar(aiColors[i],0xffffff);car.userData={progress:(i+1)*.012,lap:-i*.0005,speed:65};scene.add(car);ais.push(car)}
-
-const key={};addEventListener('keydown',e=>{key[e.key.toLowerCase()]=true;if(e.key==='r')resetPlayer()});addEventListener('keyup',e=>key[e.key.toLowerCase()]=false);
-for(const pad of document.querySelectorAll('.pad')){const k=pad.dataset.key;pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);key[k]=true});pad.addEventListener('pointerup',()=>key[k]=false);pad.addEventListener('pointercancel',()=>key[k]=false)}
-let started=false,racing=false,elapsed=0,last=performance.now(),speed=0,steer=0,progress=.008,lap=1,lastCp=-1;
-function resetPlayer(){progress=.008;lap=1;speed=0;const p=curve.getPointAt(progress),t=curve.getTangentAt(progress);player.position.copy(p);player.rotation.y=Math.atan2(t.x,t.z)}resetPlayer();
-document.getElementById('start').onclick=()=>{document.getElementById('panel').classList.add('hidden');let n=3;const cd=document.getElementById('countdown');cd.textContent=n;started=true;const timer=setInterval(()=>{n--;cd.textContent=n>0?n:'GO';if(n<0){clearInterval(timer);cd.textContent='';racing=true;last=performance.now()}},900)};
-
-const MAX_PLAYER_SPEED=195;
-const AI_SPEED_PER_SECOND=MAX_PLAYER_SPEED/12/curve.getLength();
-function updateAI(dt){if(!racing)return;ais.forEach((car,i)=>{let u=car.userData;u.progress=(u.progress+dt*AI_SPEED_PER_SECOND)%1;const p=curve.getPointAt(u.progress),t=curve.getTangentAt(u.progress);const side=new THREE.Vector3(-t.z,0,t.x);car.position.copy(p).addScaledVector(side,Math.sin(i*2)*1.5);car.position.y=.02;car.rotation.y=Math.atan2(t.x,t.z)})}
-function updatePlayer(dt){const up=key.w||key.arrowup,down=key.s||key.arrowdown,left=key.a||key.arrowleft,right=key.d||key.arrowright;if(racing){if(up)speed+=33*dt;else speed-=9*dt;if(down)speed-=75*dt;speed=THREE.MathUtils.clamp(speed,0,MAX_PLAYER_SPEED);const target=(left?-1:0)+(right?1:0);steer=THREE.MathUtils.lerp(steer,target,dt*6);progress+=(speed/12)*dt/curve.getLength();if(progress>1){progress-=1;lap++}const p=curve.getPointAt(progress%1),t=curve.getTangentAt(progress%1);const side=new THREE.Vector3(-t.z,0,t.x);const sidePos=p.clone().addScaledVector(side,steer*.8);player.position.lerp(sidePos,.18);player.position.y=.02;player.rotation.y=Math.atan2(t.x,t.z)+steer*-.12;if(lap>3){racing=false;showFinish()}}
+const points = [
+  new THREE.Vector3(0,0,-70), new THREE.Vector3(38,0,-65), new THREE.Vector3(68,0,-38),
+  new THREE.Vector3(72,0,8), new THREE.Vector3(55,0,48), new THREE.Vector3(20,0,72),
+  new THREE.Vector3(-20,0,68), new THREE.Vector3(-55,0,50), new THREE.Vector3(-68,0,12),
+  new THREE.Vector3(-62,0,-38), new THREE.Vector3(-30,0,-65)
+];
+const curve = new THREE.CatmullRomCurve3(points, true, 'catmullrom', 0.25);
+const trackLength = curve.getLength();
+function stripGeometry(width, y, segments = 320) {
+  const positions = [], uvs = [], indices = [];
+  for (let i = 0; i <= segments; i++) {
+    const t = i / segments, p = curve.getPointAt(t), tangent = curve.getTangentAt(t).normalize();
+    const side = new THREE.Vector3(-tangent.z, 0, tangent.x);
+    for (const sign of [-1, 1]) {
+      const v = p.clone().addScaledVector(side, sign * width / 2);
+      positions.push(v.x, y, v.z); uvs.push(i / segments, sign < 0 ? 0 : 1);
+    }
+  }
+  for (let i = 0; i < segments; i++) { const a = i * 2, b = a + 1, c = a + 2, d = a + 3; indices.push(a, c, b, b, c, d); }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(indices); geometry.computeVertexNormals();
+  return geometry;
 }
-function showFinish(){const panel=document.getElementById('panel'),card=document.getElementById('card');card.innerHTML=`<h1>Race <span class="accent">Complete</span></h1><div class="tag">TIME ${document.getElementById('timeBox').textContent}</div><button id="restart">Race Again</button>`;panel.classList.remove('hidden');document.getElementById('restart').onclick=()=>location.reload()}
-function fmt(ms){const m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,ms3=ms%1000|0;return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(ms3).padStart(3,'0')}`}
-function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.05);last=now;if(racing)elapsed+=dt*1000;updateAI(dt);updatePlayer(dt);const p=curve.getPointAt(progress%1),t=curve.getTangentAt(progress%1).normalize();camera.position.lerp(p.clone().addScaledVector(t,-10).add(new THREE.Vector3(0,5.5,0)),.07);camera.lookAt(p.clone().addScaledVector(t,7).add(new THREE.Vector3(0,1,0)));
-document.getElementById('speed').textContent=Math.round(speed*4.6);document.getElementById('lapBox').textContent=`${Math.min(lap,3)} / 3`;document.getElementById('timeBox').textContent=fmt(elapsed|0);let behind=ais.filter(a=>a.userData.progress>progress).length;let pos=behind+1;document.getElementById('posBox').textContent=`${pos} / 8`;document.getElementById('posBig').textContent=pos;renderer.render(scene,camera)}requestAnimationFrame(animate);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 220), new THREE.MeshStandardMaterial({ color: 0x153b24, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.04; ground.receiveShadow = true; scene.add(ground);
+const road = new THREE.Mesh(stripGeometry(15, 0.01), new THREE.MeshStandardMaterial({ color: 0x24272a, roughness: 0.75 }));
+road.receiveShadow = true; scene.add(road);
+for (const offset of [-7.1, 7.1]) {
+  const edge = new THREE.Mesh(stripGeometry(0.32, 0.025), new THREE.MeshStandardMaterial({ color: 0xe9ecf1, roughness: 0.6 }));
+  // Edge strips are part of the track surface, so their geometry already has the correct position.
+  edge.geometry.dispose(); edge.geometry = stripGeometry(0.32, 0.025);
+  // Shift each strip sideways from the road centreline.
+  const attr = edge.geometry.attributes.position;
+  for (let i = 0; i < attr.count; i++) {
+    const t = Math.floor(i / 2) / 320, tangent = curve.getTangentAt(t).normalize();
+    const side = new THREE.Vector3(-tangent.z, 0, tangent.x);
+    attr.setXYZ(i, attr.getX(i) + side.x * offset, attr.getY(i), attr.getZ(i) + side.z * offset);
+  }
+  attr.needsUpdate = true; edge.geometry.computeVertexNormals(); scene.add(edge);
+}
+for (const sideSign of [-1, 1]) for (let i = 0; i < 320; i += 8) {
+  const t = i / 320, p = curve.getPointAt(t), tangent = curve.getTangentAt(t).normalize();
+  const side = new THREE.Vector3(-tangent.z, 0, tangent.x), q = p.clone().addScaledVector(side, sideSign * 8.3);
+  const marker = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 2), new THREE.MeshStandardMaterial({ color: i % 16 < 8 ? 0xf23838 : 0xf2f2f2 }));
+  marker.position.set(q.x, 0.06, q.z); marker.rotation.y = Math.atan2(tangent.x, tangent.z); scene.add(marker);
+}
+const gantry = new THREE.Group();
+for (const x of [-7.5, 7.5]) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.35, 5, 0.35), new THREE.MeshStandardMaterial({ color: 0x1a2633 })); post.position.set(x, 2.5, 0); gantry.add(post); }
+const beam = new THREE.Mesh(new THREE.BoxGeometry(15.5, 0.8, 0.5), new THREE.MeshStandardMaterial({ color: 0x20d9ff, emissive: 0x075b70 }));
+beam.position.y = 5; gantry.add(beam); gantry.position.copy(curve.getPointAt(0.02)); scene.add(gantry);
+
+function makeCar(color, accent) {
+  const group = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.35, 3.8), new THREE.MeshStandardMaterial({ color, metalness: 0.45, roughness: 0.28 }));
+  body.position.y = 0.58; body.castShadow = true; group.add(body);
+  const nose = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.25, 1.8), new THREE.MeshStandardMaterial({ color, metalness: 0.45 }));
+  nose.position.set(0, 0.55, 2.15); group.add(nose);
+  const cockpit = new THREE.Mesh(new THREE.SphereGeometry(0.75, 16, 8), new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.7 }));
+  cockpit.scale.set(1, 0.65, 1); cockpit.position.set(0, 0.95, -0.35); group.add(cockpit);
+  const wing = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 0.55), new THREE.MeshStandardMaterial({ color: accent, metalness: 0.5 }));
+  wing.position.set(0, 0.65, -1.9); group.add(wing);
+  for (const x of [-1.15, 1.15]) for (const z of [-1.25, 1.25]) {
+    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.32, 16), new THREE.MeshStandardMaterial({ color: 0x090909, roughness: 0.8 }));
+    wheel.rotation.z = Math.PI / 2; wheel.position.set(x, 0.42, z); group.add(wheel);
+  }
+  return group;
+}
+const player = makeCar(0x00b7df, 0x6deaff); scene.add(player);
+const aiColors = [0xff2e52, 0xffd400, 0xffffff, 0xff7b19, 0x7357ff, 0x19b873, 0xe32d78];
+const ais = aiColors.map((color, i) => {
+  const car = makeCar(color, 0xffffff);
+  car.userData = { progress: (i + 1) * 0.012, distance: 0, speed: 14.5 + (i % 4) * 0.7, finished: false };
+  scene.add(car); return car;
+});
+
+const keys = Object.create(null);
+addEventListener('keydown', event => {
+  const k = event.key.toLowerCase(); keys[k] = true;
+  if (['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) event.preventDefault();
+  if (k === 'r' && !racing) resetPlayer();
+});
+addEventListener('keyup', event => { keys[event.key.toLowerCase()] = false; });
+for (const pad of document.querySelectorAll('.pad')) {
+  const key = pad.dataset.key;
+  pad.addEventListener('pointerdown', event => { event.preventDefault(); pad.setPointerCapture(event.pointerId); keys[key] = true; });
+  const release = () => { keys[key] = false; };
+  pad.addEventListener('pointerup', release); pad.addEventListener('pointercancel', release); pad.addEventListener('lostpointercapture', release);
+}
+let racing = false, countdownStarted = false, countdownAt = 0, goUntil = 0;
+let elapsed = 0, last = performance.now(), speed = 0, steer = 0, playerDistance = 0;
+let progress = 0.02;
+function placePlayer() {
+  const p = curve.getPointAt(progress), tangent = curve.getTangentAt(progress).normalize();
+  player.position.copy(p); player.position.y = 0.02; player.rotation.y = Math.atan2(tangent.x, tangent.z);
+}
+function resetPlayer() { progress = 0.02; playerDistance = 0; speed = 0; steer = 0; placePlayer(); }
+resetPlayer();
+
+const startButton = document.getElementById('start');
+startButton.addEventListener('click', () => {
+  if (countdownStarted || racing) return;
+  countdownStarted = true; countdownAt = performance.now(); startButton.disabled = true;
+  document.getElementById('panel').classList.add('hidden');
+  document.getElementById('countdown').textContent = '3';
+});
+const MAX_PLAYER_SPEED = 195; // game speed units; 1 unit advances the car by 1/12 metre per second.
+function updateAI(dt) {
+  if (!racing) return;
+  for (const car of ais) {
+    const data = car.userData;
+    if (!data.finished) {
+      data.distance = Math.min(RACE_DISTANCE, data.distance + data.speed * dt);
+      data.finished = data.distance >= RACE_DISTANCE;
+    }
+    data.progress = (data.progress + data.speed * dt / trackLength) % 1;
+    const p = curve.getPointAt(data.progress), tangent = curve.getTangentAt(data.progress).normalize();
+    const side = new THREE.Vector3(-tangent.z, 0, tangent.x);
+    car.position.copy(p).addScaledVector(side, Math.sin(data.progress * Math.PI * 2) * 1.5);
+    car.position.y = 0.02; car.rotation.y = Math.atan2(tangent.x, tangent.z);
+  }
+}
+function updatePlayer(dt) {
+  if (!racing || playerDistance >= RACE_DISTANCE) return;
+  const up = keys.w || keys.arrowup, down = keys.s || keys.arrowdown;
+  const left = keys.a || keys.arrowleft, right = keys.d || keys.arrowright;
+  if (up) speed += 33 * dt; else speed -= 9 * dt;
+  if (down) speed -= 75 * dt;
+  speed = THREE.MathUtils.clamp(speed, 0, MAX_PLAYER_SPEED);
+  const targetSteer = (left ? -1 : 0) + (right ? 1 : 0);
+  steer = THREE.MathUtils.lerp(steer, targetSteer, dt * 6);
+  const travelled = Math.min(speed / 12 * dt, RACE_DISTANCE - playerDistance);
+  playerDistance += travelled;
+  progress = (progress + travelled / trackLength) % 1;
+  const p = curve.getPointAt(progress), tangent = curve.getTangentAt(progress).normalize();
+  const side = new THREE.Vector3(-tangent.z, 0, tangent.x);
+  player.position.copy(p).addScaledVector(side, steer * 0.8); player.position.y = 0.02;
+  player.rotation.y = Math.atan2(tangent.x, tangent.z) - steer * 0.12;
+  if (playerDistance >= RACE_DISTANCE) speed = 0;
+}
+function ordinal(n) { return n === 1 ? 'ST' : n === 2 ? 'ND' : n === 3 ? 'RD' : 'TH'; }
+function fmt(ms) {
+  const minutes = Math.floor(ms / 60000), seconds = Math.floor(ms / 1000) % 60, millis = Math.floor(ms % 1000);
+  return `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}.${String(millis).padStart(3,'0')}`;
+}
+function showFinish() {
+  racing = false;
+  const position = ais.filter(car => car.userData.distance > playerDistance).length + 1;
+  const panel = document.getElementById('panel');
+  document.getElementById('card').innerHTML = `<h1>Race <span class="accent">Complete</span></h1><div class="tag">${position}${ordinal(position)} PLACE · ${fmt(elapsed)}</div><button id="restart">Race Again</button>`;
+  panel.classList.remove('hidden');
+  document.getElementById('restart').addEventListener('click', () => location.reload());
+}
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min((now - last) / 1000, 0.05); last = now;
+  const countdown = document.getElementById('countdown');
+  if (countdownStarted && !racing) {
+    const remaining = 3000 - (now - countdownAt);
+    if (remaining > 0) countdown.textContent = String(Math.ceil(remaining / 1000));
+    else { racing = true; elapsed = 0; goUntil = now + 500; countdown.textContent = 'GO!'; }
+  }
+  if (racing) {
+    elapsed += dt * 1000;
+    updateAI(dt); updatePlayer(dt);
+    if (playerDistance >= RACE_DISTANCE && ais.every(car => car.userData.distance >= RACE_DISTANCE)) showFinish();
+  }
+  if (now > goUntil) countdown.textContent = '';
+  const p = curve.getPointAt(progress), tangent = curve.getTangentAt(progress).normalize();
+  camera.position.lerp(p.clone().addScaledVector(tangent, -10).add(new THREE.Vector3(0, 5.5, 0)), 0.07);
+  camera.lookAt(p.clone().addScaledVector(tangent, 7).add(new THREE.Vector3(0, 1, 0)));
+  document.getElementById('speed').textContent = String(Math.round(speed * 4.6));
+  document.getElementById('distanceBox').textContent = `${Math.floor(playerDistance)} / ${RACE_DISTANCE} m`;
+  document.getElementById('timeBox').textContent = fmt(elapsed);
+  const position = ais.filter(car => car.userData.distance > playerDistance).length + 1;
+  document.getElementById('posBox').textContent = `${position} / 8`;
+  document.getElementById('posBig').textContent = position;
+  document.querySelector('#position .small').textContent = ` ${ordinal(position)}`;
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(animate);
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 </script>
 </body>
 </html>
